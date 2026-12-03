@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Parfums — Catálogo Digital | Demo WebExpress</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            obsidian: '#090d0b',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Personalización de scroll y efectos sutiles */
+    body {
+      background-color: #090d0b;
+      color: #f3f4f6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 29, 25, 0.85), rgba(12, 18, 15, 0.95));
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Barra superior sticky -->
+  <header class="sticky top-0 z-40 bg-[#090d0b]/90 backdrop-blur-md border-b border-emerald-500/15">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Logo / Marca -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-obsidian font-bold shadow-lg shadow-emerald-500/20">
+          <!-- Icono frasco minimalista -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="2" width="6" height="3" rx="1" />
+            <path d="M10 5v2M14 5v2" />
+            <rect x="5" y="7" width="14" height="15" rx="3" />
+            <circle cx="12" cy="14.5" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-lg font-bold tracking-tight text-white">Aura Parfums</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Demo • WebExpress
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-400 leading-none mt-0.5">Alta Perfumería & Árabes</p>
+        </div>
+      </div>
+
+      <!-- Botón Carrito Flotante / Header -->
+      <button
+        id="openCartBtn"
+        type="button"
+        aria-label="Abrir pedido"
+        class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-obsidian font-semibold text-sm transition-all shadow-lg shadow-emerald-500/25 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>Pedido</span>
+        <span
+          id="cartBadge"
+          class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-emerald-400 text-xs font-bold"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner Compacto (Ideal para grabación móvil vertical) -->
+  <section class="relative overflow-hidden border-b border-emerald-500/10">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.14),transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 pt-6 pb-5">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Catálogo Interactivo • Pedido directo a WhatsApp
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white tracking-tight leading-snug">
+        Fragancias que dejan huella
+      </h1>
+      <p class="text-sm sm:text-base text-gray-300 mt-1.5 max-w-xl">
+        Explora nuestra selección, agrega tus perfumes favoritos al carrito y envía tu orden lista por WhatsApp en segundos.
+      </p>
+
+      <!-- Barra de Búsqueda -->
+      <div class="mt-4 relative max-w-xl">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar por nombre, marca o aroma (ej. Dior, Lattafa, vainilla)..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#111915] border border-emerald-500/20 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white"
+          aria-label="Limpiar búsqueda"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-1">
+        <button data-category="Todos" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-emerald-500 text-obsidian shadow-md shadow-emerald-500/20 transition cursor-pointer">
+          Todos (8)
+        </button>
+        <button data-category="Masculinos" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap bg-[#131c18] text-gray-300 border border-emerald-500/15 hover:border-emerald-500/40 transition cursor-pointer">
+          Masculinos
+        </button>
+        <button data-category="Femeninos" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap bg-[#131c18] text-gray-300 border border-emerald-500/15 hover:border-emerald-500/40 transition cursor-pointer">
+          Femeninos
+        </button>
+        <button data-category="Árabes / Unisex" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap bg-[#131c18] text-gray-300 border border-emerald-500/15 hover:border-emerald-500/40 transition cursor-pointer">
+          Árabes / Unisex
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cuadrícula de Productos -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <p id="resultsCounter" class="text-xs text-gray-400">Mostrando 8 fragancias</p>
+      <span class="text-[11px] text-emerald-400/90 font-medium">Precios en USD ($)</span>
+    </div>
+
+    <!-- Contenedor Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Renderizado dinámicamente desde JS -->
+    </div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 glass-card rounded-2xl">
+      <p class="text-base font-semibold text-white">No encontramos esa fragancia</p>
+      <p class="text-xs text-gray-400 mt-1">Prueba buscando con otro nombre o vuelve a ver todo el catálogo.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/25 transition cursor-pointer"
+      >
+        Ver todos los perfumes
+      </button>
+    </div>
+  </main>
+
+  <!-- Pie de página con sello WebExpress -->
+  <footer class="border-t border-emerald-500/15 bg-[#070a08] py-6 px-4 mt-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <p class="text-xs font-semibold text-white">Aura Parfums • Catálogo Digital</p>
+        <p class="text-[11px] text-gray-400 mt-0.5">Envíos nacionales y delivery rápido • Atención personalizada</p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300">
+        <span>Desarrollado por</span>
+        <strong class="font-bold text-white">WebExpress</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de confirmación rápida al agregar -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111d17] border border-emerald-400/50 text-white text-xs font-medium shadow-xl shadow-black/60">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText">Perfume agregado al pedido</span>
+    </div>
+  </div>
+
+  <!-- Drawer / Modal del Carrito de Pedidos -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop oscuro -->
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Panel lateral / inferior móvil -->
+    <div class="relative ml-auto w-full max-w-md h-full bg-[#0c120f] border-l border-emerald-500/20 flex flex-col shadow-2xl">
+      <!-- Header del carrito -->
+      <div class="px-4 py-4 border-b border-emerald-500/15 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-white">Tu Pedido</h2>
+          <p class="text-[11px] text-gray-400">Revisa tus fragancias antes de enviar a WhatsApp</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          aria-label="Cerrar pedido"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de items en el carrito -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <!-- Datos rápidos del cliente y resumen -->
+      <div id="cartFooter" class="border-t border-emerald-500/15 bg-[#090d0b] p-4 space-y-3">
+        <!-- Nombre opcional y método de entrega -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="customerName" class="block text-[11px] text-gray-400 mb-1">Tu nombre (opcional)</label>
+            <input
+              id="customerName"
+              type="text"
+              placeholder="Ej. Carlos Pérez"
+              class="w-full px-3 py-2 rounded-xl bg-[#121a16] border border-emerald-500/20 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400"
+            />
+          </div>
+          <div>
+            <label for="deliveryType" class="block text-[11px] text-gray-400 mb-1">Entrega</label>
+            <select
+              id="deliveryType"
+              class="w-full px-3 py-2 rounded-xl bg-[#121a16] border border-emerald-500/20 text-xs text-white focus:outline-none focus:border-emerald-400"
+            >
+              <option value="Delivery">Delivery a domicilio</option>
+              <option value="Retiro">Retiro personal</option>
+              <option value="Envío nacional">Envío nacional</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Subtotal -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs text-gray-400">Total estimado</span>
+          <span id="cartTotal" class="text-xl font-bold text-emerald-400">$0.00</span>
+        </div>
+
+        <!-- Botón principal: Enviar por WhatsApp -->
+        <button
+          id="sendWhatsAppBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-obsidian font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Enviar pedido por WhatsApp</span>
+        </button>
+
+        <!-- Botón secundario para vista previa del mensaje (útil al grabar demo) -->
+        <button
+          id="previewMessageBtn"
+          type="button"
+          class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-medium transition cursor-pointer"
+        >
+          Ver / copiar mensaje generado
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Vista Previa del Mensaje de WhatsApp -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="previewBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-base font-bold text-white">Mensaje listo para WhatsApp</h3>
+        <button id="closePreviewBtn" type="button" class="text-gray-400 hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+      <textarea
+        id="whatsappMessageBox"
+        rows="9"
+        readonly
+        class="w-full p-3 rounded-xl bg-[#090d0b] border border-emerald-500/25 text-xs text-gray-200 font-mono leading-relaxed focus:outline-none"
+      ></textarea>
+      <div class="flex items-center gap-2.5">
+        <button
+          id="copyMessageBtn"
+          type="button"
+          class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition cursor-pointer"
+        >
+          Copiar texto
+        </button>
+        <a
+          id="directWaLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-bold text-center transition"
+        >
+          Abrir WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURACIÓN DEL CATÁLOGO
+     * Puedes cambiar el número de WhatsApp aquí (formato internacional sin +)
+     */
+    const WHATSAPP_NUMBER = "584120000000";
+
+    /**
+     * BASE DE DATOS DE PERFUMES REALES
+     * Cada producto apunta a una ruta local en /img/ para que puedas colocar tus propias fotos
+     * Si la foto aún no existe en la carpeta, se muestra automáticamente un diseño SVG elegante con el nombre del archivo.
+     */
+    const PERFUMES = [
+    {
+        id: 1,
+        name: "Dior Sauvage Elixir",
+        brand: "Christian Dior",
+        category: "Masculinos",
+        volume: "60 ml",
+        price: 145,
+        notes: "Canela, nuez moscada, lavanda y sándalo intenso.",
+        badge: "Top Ventas",
+        image: "media/imgsauvage.jpg"
+    },
+    {
+        id: 2,
+        name: "Bleu de Chanel EDP",
+        brand: "Chanel",
+        category: "Masculinos",
+        volume: "100 ml",
+        price: 135,
+        notes: "Toronja fresca, incienso, jengibre y cedro amaderado.",
+        badge: "Clásico",
+        image: "media/imgbleu-chanel.jpg"
+    },
+    {
+        id: 3,
+        name: "Carolina Herrera Good Girl",
+        brand: "Carolina Herrera",
+        category: "Femeninos",
+        volume: "80 ml",
+        price: 120,
+        notes: "Almendra, café, jazmín sambac, cacao y haba tonka.",
+        badge: "Favorito",
+        image: "media/imggood-girl.jpg"
+    },
+    {
+        id: 4,
+        name: "Lancôme La Vie Est Belle",
+        brand: "Lancôme",
+        category: "Femeninos",
+        volume: "100 ml",
+        price: 118,
+        notes: "Iris, pachulí, vainilla dulce, grosellas negras y praliné.",
+        badge: "Dulce",
+        image: "media/imgla-vie-est-belle.jpg"
+    },
+    {
+        id: 5,
+        name: "Lattafa Khamrah",
+        brand: "Lattafa",
+        category: "Árabes",
+        volume: "100 ml",
+        price: 55,
+        notes: "Canela, dátiles, praliné, vainilla, mirra y benjuí cálido.",
+        badge: "Viral",
+        image: "media/imgkhamrah.jpg"
+    },
+    {
+        id: 6,
+        name: "Lattafa Yara",
+        brand: "Lattafa",
+        category: "Árabes",
+        volume: "100 ml",
+        price: 48,
+        notes: "Orquídea, heliotropo, frutas tropicales, vainilla y almizcle suave.",
+        badge: "Suave",
+        image: "media/imgyara.jpg"
+    },
+    {
+        id: 7,
+        name: "Armaf Club de Nuit Intense Man",
+        brand: "Armaf",
+        category: "Masculinos",
+        volume: "105 ml",
+        price: 52,
+        notes: "Limón, piña, grosella negra, abedul ahumado y almizcle.",
+        badge: "Calidad/Precio",
+        image: "media/imgclub-de-nuit.jpg"
+    },
+    {
+        id: 8,
+        name: "Baccarat Rouge 540",
+        brand: "Maison Francis Kurkdjian",
+        category: "Unisex",
+        volume: "70 ml",
+        price: 290,
+        notes: "Azafrán, jazmín egipcio, madera de ámbar y resina de abeto.",
+        badge: "Exclusivo",
+        image: "media/imgbaccarat-540.jpg"
+    }
+];
+
+    // Estado de la aplicación
+    let selectedCategory = "Todos";
+    let searchQuery = "";
+    let cart = []; // [{ id, qty }]
+
+    // Referencias DOM
+    const productGrid = document.getElementById("productGrid");
+    const resultsCounter = document.getElementById("resultsCounter");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const categoryButtons = document.querySelectorAll(".filter-btn");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    const cartBadge = document.getElementById("cartBadge");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartFooter = document.getElementById("cartFooter");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+    const previewMessageBtn = document.getElementById("previewMessageBtn");
+    const previewModal = document.getElementById("previewModal");
+    const previewBackdrop = document.getElementById("previewBackdrop");
+    const closePreviewBtn = document.getElementById("closePreviewBtn");
+    const whatsappMessageBox = document.getElementById("whatsappMessageBox");
+    const copyMessageBtn = document.getElementById("copyMessageBtn");
+    const directWaLink = document.getElementById("directWaLink");
+
+    const toastNotification = document.getElementById("toastNotification");
+    const toastText = document.getElementById("toastText");
+    let toastTimer = null;
+
+    /**
+     * Genera el HTML de fallback cuando la imagen local aún no ha sido cargada en la carpeta img/
+     */
+    function handleImageError(imgElement, filePath) {
+      const container = imgElement.parentElement;
+      container.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#131d18] to-[#0b100d] p-4 text-center select-none">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-2.5 shadow-inner">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="9" y="2" width="6" height="3" rx="1" />
+              <path d="M10 5v2M14 5v2" />
+              <rect x="5" y="7" width="14" height="15" rx="3" />
+              <path d="M8 12h8" stroke-opacity="0.5" />
+            </svg>
+          </div>
+          <span class="text-[11px] font-medium text-gray-300">Espacio para foto</span>
+          <code class="mt-1 px-2 py-0.5 rounded bg-black/50 border border-emerald-500/20 text-[10px] text-emerald-300 font-mono">
+            ${filePath}
+          </code>
+        </div>
+      `;
+    }
+
+    /**
+     * Muestra notificación flotante breve
+     */
+    function showToast(message) {
+      toastText.textContent = message;
+      toastNotification.classList.remove("opacity-0", "translate-y-3");
+      toastNotification.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastNotification.classList.add("opacity-0", "translate-y-3");
+        toastNotification.classList.remove("opacity-100", "translate-y-0");
+      }, 1900);
+    }
+
+    /**
+     * Obtiene cantidad actual de un producto en el carrito
+     */
+    function getItemQty(productId) {
+      const found = cart.find((item) => item.id === productId);
+      return found ? found.qty : 0;
+    }
+
+    /**
+     * Agrega o actualiza cantidad en el carrito
+     */
+    function updateCart(productId, delta) {
+      const product = PERFUMES.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existingIndex = cart.findIndex((item) => item.id === productId);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += delta;
+        if (cart[existingIndex].qty <= 0) {
+          cart.splice(existingIndex, 1);
+        }
+      } else if (delta > 0) {
+        cart.push({ id: productId, qty: delta });
+      }
+
+      if (delta > 0) {
+        showToast(`+1 ${product.name} agregado`);
+      }
+
+      renderProducts();
+      renderCart();
+    }
+
+    /**
+     * Renderiza la cuadrícula de productos filtrados
+     */
+    function renderProducts() {
+      const filtered = PERFUMES.filter((item) => {
+        const matchesCategory =
+          selectedCategory === "Todos" || item.category === selectedCategory;
+        const term = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !term ||
+          item.name.toLowerCase().includes(term) ||
+          item.brand.toLowerCase().includes(term) ||
+          item.notes.toLowerCase().includes(term) ||
+          item.category.toLowerCase().includes(term);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      resultsCounter.textContent = `Mostrando ${filtered.length} ${
+        filtered.length === 1 ? "fragancia" : "fragancias"
+      }`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      productGrid.innerHTML = filtered
+        .map((perfume) => {
+          const qtyInCart = getItemQty(perfume.id);
+
+          return `
+            <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 animate-card">
+              <div>
+                <!-- Contenedor de Imagen -->
+                <div class="relative h-48 w-full bg-[#101814] border-b border-emerald-500/10 overflow-hidden">
+                  <img
+                    src="${perfume.image}"
+                    alt="${perfume.name}"
+                    class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                    onerror="handleImageError(this, '${perfume.image}')"
+                  />
+                  ${
+                    perfume.badge
+                      ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/85 text-emerald-300 border border-emerald-500/30 backdrop-blur-md">
+                          ${perfume.badge}
+                        </span>`
+                      : ""
+                  }
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-lg text-[10px] font-medium bg-black/70 text-gray-200 backdrop-blur-sm">
+                    ${perfume.volume}
+                  </span>
+                </div>
+
+                <!-- Detalles del Perfume -->
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-medium text-emerald-400">${perfume.brand}</span>
+                    <span class="text-[10px] text-gray-400">${perfume.category}</span>
+                  </div>
+                  <h2 class="font-serif text-base font-bold text-white mt-0.5 leading-snug">
+                    ${perfume.name}
+                  </h2>
+                  <p class="text-xs text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">
+                    ${perfume.notes}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Precio y Acción -->
+              <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] text-gray-400">Precio</span>
+                  <span class="text-lg font-bold text-white">$${perfume.price}</span>
+                </div>
+
+                ${
+                  qtyInCart === 0
+                    ? `<button
+                        type="button"
+                        onclick="updateCart(${perfume.id}, 1)"
+                        class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-obsidian font-semibold text-xs transition shadow-md shadow-emerald-500/15 cursor-pointer"
+                      >
+                        + Agregar
+                      </button>`
+                    : `<div class="inline-flex items-center gap-2 bg-[#14201a] border border-emerald-500/40 rounded-xl p-1">
+                        <button
+                          type="button"
+                          onclick="updateCart(${perfume.id}, -1)"
+                          aria-label="Quitar uno"
+                          class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-white font-bold text-sm flex items-center justify-center cursor-pointer"
+                        >
+                          −
+                        </button>
+                        <span class="min-w-[18px] text-center text-xs font-bold text-emerald-300">${qtyInCart}</span>
+                        <button
+                          type="button"
+                          onclick="updateCart(${perfume.id}, 1)"
+                          aria-label="Agregar uno más"
+                          class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian font-bold text-sm flex items-center justify-center cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Renderiza el contenido del carrito y actualiza contadores
+     */
+    function renderCart() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      cartBadge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-white">Tu pedido está vacío</p>
+            <p class="text-xs text-gray-400 mt-1 max-w-xs">
+              Selecciona las fragancias que te gusten del catálogo para armar tu orden de WhatsApp.
+            </p>
+          </div>
+        `;
+        cartFooter.classList.add("hidden");
+        cartTotal.textContent = "$0.00";
+        return;
+      }
+
+      cartFooter.classList.remove("hidden");
+
+      let totalAmount = 0;
+
+      cartItemsContainer.innerHTML = cart
+        .map((item) => {
+          const product = PERFUMES.find((p) => p.id === item.id);
+          if (!product) return "";
+          const subtotal = product.price * item.qty;
+          totalAmount += subtotal;
+
+          return `
+            <div class="p-3 rounded-xl bg-[#121a16] border border-emerald-500/15 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] text-emerald-400 font-medium">${product.brand}</p>
+                <h4 class="text-sm font-semibold text-white truncate">${product.name}</h4>
+                <p class="text-xs text-gray-400 mt-0.5">$${product.price} c/u • <span class="text-emerald-300 font-semibold">$${subtotal}</span></p>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="updateCart(${product.id}, -1)"
+                  class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-bold flex items-center justify-center cursor-pointer"
+                >
+                  −
+                </button>
+                <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+                <button
+                  type="button"
+                  onclick="updateCart(${product.id}, 1)"
+                  class="w-7 h-7 rounded-lg bg-emerald-500 text-obsidian text-xs font-bold flex items-center justify-center cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      cartTotal.textContent = `$${totalAmount.toFixed(2)}`;
+    }
+
+    /**
+     * Construye el texto estructurado del pedido para WhatsApp
+     */
+    function buildWhatsAppMessage() {
+      const customerName = document.getElementById("customerName").value.trim();
+      const deliveryType = document.getElementById("deliveryType").value;
+
+      let total = 0;
+      const lines = cart.map((item) => {
+        const product = PERFUMES.find((p) => p.id === item.id);
+        const subtotal = product.price * item.qty;
+        total += subtotal;
+        return `• ${item.qty}x ${product.name} (${product.volume}) — $${subtotal}`;
+      });
+
+      let message = `¡Hola *Aura Parfums*! Me gustaría realizar el siguiente pedido:\n\n`;
+      if (customerName) {
+        message += `*Cliente:* ${customerName}\n`;
+      }
+      message += `*Modalidad:* ${deliveryType}\n\n`;
+      message += `*Detalle del pedido:*\n${lines.join("\n")}\n\n`;
+      message += `*Total estimado:* $${total.toFixed(2)}\n\n`;
+      message += `Quedo atento(a) para confirmar disponibilidad y pago.`;
+
+      return message;
+    }
+
+    // Eventos de Filtros y Búsqueda
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCategory = btn.dataset.category;
+        categoryButtons.forEach((b) => {
+          b.classList.remove("bg-emerald-500", "text-obsidian", "font-semibold", "shadow-md", "shadow-emerald-500/20");
+          b.classList.add("bg-[#131c18]", "text-gray-300", "font-medium", "border", "border-emerald-500/15");
+        });
+        btn.classList.remove("bg-[#131c18]", "text-gray-300", "font-medium", "border", "border-emerald-500/15");
+        btn.classList.add("bg-emerald-500", "text-obsidian", "font-semibold", "shadow-md", "shadow-emerald-500/20");
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderProducts();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      selectedCategory = "Todos";
+      categoryButtons[0].click();
+    });
+
+    // Abrir / Cerrar Drawer Carrito
+    function toggleCart(open) {
+      if (open) {
+        cartDrawer.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      } else {
+        cartDrawer.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    }
+
+    openCartBtn.addEventListener("click", () => toggleCart(true));
+    closeCartBtn.addEventListener("click", () => toggleCart(false));
+    cartBackdrop.addEventListener("click", () => toggleCart(false));
+
+    // Enviar directo a WhatsApp
+    sendWhatsAppBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const msg = buildWhatsAppMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Vista previa / Copiar mensaje (ideal para grabaciones de pantalla)
+    previewMessageBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const msg = buildWhatsAppMessage();
+      whatsappMessageBox.value = msg;
+      directWaLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      previewModal.classList.remove("hidden");
+    });
+
+    closePreviewBtn.addEventListener("click", () => previewModal.classList.add("hidden"));
+    previewBackdrop.addEventListener("click", () => previewModal.classList.add("hidden"));
+
+    copyMessageBtn.addEventListener("click", () => {
+      whatsappMessageBox.select();
+      document.execCommand("copy");
+      showToast("Pedido copiado al portapapeles");
+    });
+
+    // Inicializar vista al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
